@@ -7,7 +7,9 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A cross-platform desktop workbench for everyday `adb` work: one device context, six focused workspaces, and a Logcat panel that stays with you wherever you are in the app.
+A cross-platform desktop workbench for everyday `adb` work: one device context, seven focused workspaces, and a Logcat panel that stays with you wherever you are in the app.
+
+This working version includes PhoneAgent powered by pinned Open-AutoGLM and the fixed Zhipu AutoGLM Phone service. See [PhoneAgent setup and verification](docs/phoneagent.md) before running it; API Key configuration lives in the existing Settings dialog.
 
 [![Latest release](https://img.shields.io/github/v/release/zechuan-start/adb-gui?label=release)](https://github.com/zechuan-start/adb-gui/releases/latest)
 [![License](https://img.shields.io/github/license/zechuan-start/adb-gui)](LICENSE)
@@ -37,6 +39,7 @@ A cross-platform desktop workbench for everyday `adb` work: one device context, 
 | 04 | Codegen | Batch QR code and Code 128 barcode generation |
 | 05 | Decoder | Read codes back out of image files, drag-and-drop, or a pasted screenshot |
 | 06 | Performance | Live CPU, memory, battery, and per-process usage |
+| 07 | PhoneAgent | Natural-language Android tasks, execution steps, takeover and stop |
 | — | Logcat | Streaming log panel with a query language, shared by every workspace |
 
 ## Features
@@ -202,3 +205,4 @@ Recommended editor setup: [VS Code](https://code.visualstudio.com/) with the [Ta
 ## License
 
 [GNU Affero General Public License v3.0](LICENSE)
+

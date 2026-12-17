@@ -35,7 +35,7 @@ describe("catalog contracts", () => {
     const root = resolve(import.meta.dirname, "..");
     const violations: string[] = [];
     for (const path of sourceFiles(root)) {
-      const file = relative(root, path);
+      const file = relative(root, path).split("\\").join("/");
       if (/^i18n\/messages\/(?:.*-)?zh-CN\.ts$/.test(file)) continue;
       const source = ts.createSourceFile(
         path,
@@ -72,3 +72,4 @@ describe("catalog contracts", () => {
     expect(violations).toEqual([]);
   });
 });
+

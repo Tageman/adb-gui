@@ -2,6 +2,66 @@ import type { backendDialogsZh } from "./backend-zh-CN";
 import type { BackendErrorMessages } from "../backendErrorContract";
 
 export const backendErrorsEn = {
+  "maestroTest.project": () => "Maestro project folder not found. Keep maestro-llm-test-platform next to adb-gui-work or set ADB_GUI_MAESTRO_ROOT.",
+  "maestroTest.environment": () => "The Maestro Windows configuration or Python environment is missing.",
+  "maestroTest.port": () => "The local service address is already in use. Check which service is using that port.",
+  "maestroTest.startup": () => "Maestro did not become ready. Check the service log and retry.",
+  "maestroTest.address": () => "Enter a local HTTP address, such as http://127.0.0.1:8000.",
+  "maestroTest.auth": () => "Could not authenticate with Maestro. Check that the service and ADB GUI use the same Windows account.",
+  "maestroTest.mode": () => "This address is running the standalone Maestro service. Close it or use a different port.",
+  "maestroTest.connection": () => "Could not communicate with the local Maestro service.",
+  "maestroTest.device": () => "Check that the selected emulator is online and the target app is installed.",
+  "maestroTest.version": () => "The installed app version changed. Refresh the app list and review the target again.",
+  "maestroTest.storage": () => "Could not read or save a local Maestro file.",
+  "maestroTest.reportOpen": ({ path }) => `The report was saved to ${path}. The system could not open it automatically.`,
+  "maestroTest.input": () => "Select a valid workbook or run item.",
+  "maestroTest.protocol": () => "The local Maestro service returned an invalid response.",
+  "maestroTest.request": () => "The local Maestro service rejected the request.",
+  "maestroTest.busy": () => "Wait for the active device task to finish.",
+  "mobileRunAgent.input": () => "Check the task and selected device.",
+  "mobileRunAgent.runtime": () => "The MobileRun runtime is missing or could not start. Run pnpm mobilerun:prepare from the project directory.",
+  "mobileRunAgent.platform": () => "This MobileRunAgent integration supports Windows desktop.",
+  "mobileRunAgent.config": () => "Check the service URL, model ID, step limit, and duration. Use HTTPS or local HTTP.",
+  "mobileRunAgent.credential": () => "Could not read or save the MobileRunAgent Windows credential.",
+  "mobileRunAgent.key": () => "Enter a MobileRunAgent API key in Settings. Re-enter the key when changing the service URL.",
+  "mobileRunAgent.device": () => "MobileRun could not reach the selected Android device. Check whether it is online.",
+  "mobileRunAgent.setupDownload": () => "Could not download or verify the Portal APK. Check GitHub connectivity and try again.",
+  "mobileRunAgent.setupInstall": () => "Could not install Portal. Check the connection, available space, and any installation prompt on the device.",
+  "mobileRunAgent.setupTimeout": () => "Device service setup timed out. Check the network and any prompt on the device, then try again.",
+  "mobileRunAgent.startupTimeout": () => "MobileRun timed out during startup. Restart ADB GUI and retry.",
+  "mobileRunAgent.deviceTimeout": () => "MobileRun timed out waiting for the device or screen data. Check the connection and Portal.",
+  "mobileRunAgent.portal": () => "MobileRun Portal is missing on this device. Complete Portal setup for the selected device.",
+  "mobileRunAgent.portalUnavailable": ({ reason }: { reason?: string }) => {
+    if (reason === "invalid_state") return "Portal returned incompatible UI data. Check the Portal and runtime versions.";
+    if (reason === "restore_failed") return "Portal service settings could not be restored. Check accessibility settings on the device.";
+    if (reason === "settings_write_failed") return "The device did not allow Portal to be rebound. Turn its accessibility service off and on on the device.";
+    if (reason === "timeout") return "Portal UI reads kept timing out. The connection retry and recovery procedure has ended.";
+    return "MobileRun Portal could not be reached. Check the diagnostics and the Portal service on the device.";
+  },
+  "mobileRunAgent.accessibility": () => "Enable the MobileRun Portal accessibility service on this device.",
+  "mobileRunAgent.keyboard": () => "Enable the Mobilerun Keyboard input method on this device.",
+  "mobileRunAgent.model": () => "The model request failed. Check the service URL, API key, model ID, and tool-calling support.",
+  "mobileRunAgent.failed": () => "MobileRun could not finish the task. Check its result and diagnostics.",
+  "mobileRunAgent.protocol": () => "The MobileRun worker did not return a valid result. Check the runtime.",
+  "mobileRunAgent.busy": () => "An agent task is already running. Wait for it to finish.",
+  "mobileRunAgent.stale": () => "The task has ended or changed.",
+  "phoneAgent.runtime": () => "PhoneAgent runtime is unavailable. Prepare the bundled runtime first.",
+  "phoneAgent.device": () => "The task device is disconnected or unauthorized.",
+  "phoneAgent.keyboard": () => "Enable ADB Keyboard on the selected phone.",
+  "phoneAgent.auth": () => "The Zhipu API key was rejected. Update it in Settings.",
+  "phoneAgent.timeout": () => "The task timed out. No further actions will be sent.",
+  "phoneAgent.rate": () => "The model service is rate limited. Try again later.",
+  "phoneAgent.action": () => "A phone action failed. The task has stopped.",
+  "phoneAgent.protocol": () => "The task returned an invalid action or response.",
+  "phoneAgent.failed": () => "The PhoneAgent task failed.",
+  "phoneAgent.model": () => "The model request failed. See the diagnostics below.",
+  "phoneAgent.limits": () => "Invalid task limits: use 1–500 steps and 1–120 whole minutes.",
+  "phoneAgent.key": () => "Enter a valid Zhipu API key in Settings.",
+  "phoneAgent.busy": () => "An Agent task is already running. Wait for it to finish or stop it first.",
+  "phoneAgent.input": () => "The task input or request identity is invalid.",
+  "phoneAgent.stale": () => "The task or confirmation is no longer active.",
+  "phoneAgent.credential": () => "Secure credential storage is unavailable. Use a session-only key.",
+
   "capture.picturesUnavailable": () =>
     "Cannot resolve the system Pictures folder. Choose a save folder in Settings",
   "capture.absoluteDirectory": () =>
@@ -376,3 +436,4 @@ export const backendDialogsEn = {
   }) =>
     `Discard the unsaved recording and delete its source file from the device?\n${serial}\n${remotePath}\nThis cannot be undone.`,
 } satisfies typeof backendDialogsZh;
+

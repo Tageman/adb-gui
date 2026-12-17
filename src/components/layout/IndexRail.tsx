@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import {
   AppWindow,
   Activity,
+  Bot,
+  ClipboardCheck,
   Files,
   PanelBottomClose,
   PanelBottomOpen,
@@ -34,8 +36,10 @@ const PANES: readonly {
   { id: "codegen", index: "04", icon: QrCode },
   { id: "decoder", index: "05", icon: ScanLine },
   { id: "perf", index: "06", icon: Activity },
+  { id: "phoneagent", index: "07", icon: Bot },
+  { id: "mobilerunagent", index: "08", icon: Bot },
+  { id: "maestrotest", index: "09", icon: ClipboardCheck },
 ];
-
 
 function LogcatWorkspaceToggle() {
   const t = useT();
@@ -126,14 +130,14 @@ export function IndexRail() {
               onClick={() => setActivePane(pane.id)}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative flex h-8 items-center gap-2.5 px-3.5 text-left font-data text-xs text-ink2 hover:bg-hover hover:text-ink",
+                "relative flex h-8 items-center gap-1.5 pr-2.5 pl-3.5 text-left font-data text-xs text-ink2 hover:bg-hover hover:text-ink",
                 active &&
                   "bg-hover font-semibold text-ink before:absolute before:inset-y-1 before:left-0 before:w-0.5 before:bg-ink",
               )}
             >
-              <Icon className="h-4 w-4" aria-hidden="true" />
-              <span>{t.shell.workspace[pane.id]}</span>
-              <span className="ml-auto text-[10.5px] text-ink3">{pane.index}</span>
+              <Icon className="size-4 shrink-0" aria-hidden="true" />
+              <span className="min-w-0 flex-1 truncate" title={t.shell.workspace[pane.id]}>{t.shell.workspace[pane.id]}</span>
+              <span className="shrink-0 text-[10.5px] text-ink3">{pane.index}</span>
             </button>
           );
         })}
@@ -150,3 +154,4 @@ export function IndexRail() {
     </aside>
   );
 }
+

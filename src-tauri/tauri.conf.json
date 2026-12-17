@@ -36,7 +36,9 @@
       "icons/Icon.icon"
     ],
     "resources": {
-      "resources/": ""
+      "resources/": "",
+      "../phone-agent-worker/": "phone-agent-worker/",
+      "../mobile-run-worker/worker.py": "mobile-run-worker/worker.py"
     },
     "windows": {
       "nsis": {

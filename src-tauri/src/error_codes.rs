@@ -1,3 +1,40 @@
+pub const MOBILE_RUN_INPUT: &str = "mobileRunAgent.input";
+pub const MOBILE_RUN_RUNTIME: &str = "mobileRunAgent.runtime";
+pub const MOBILE_RUN_PLATFORM: &str = "mobileRunAgent.platform";
+pub const MOBILE_RUN_CONFIG: &str = "mobileRunAgent.config";
+pub const MOBILE_RUN_CREDENTIAL: &str = "mobileRunAgent.credential";
+pub const MOBILE_RUN_KEY: &str = "mobileRunAgent.key";
+pub const MOBILE_RUN_DEVICE: &str = "mobileRunAgent.device";
+pub const MOBILE_RUN_PORTAL: &str = "mobileRunAgent.portal";
+pub const MOBILE_RUN_PORTAL_UNAVAILABLE: &str = "mobileRunAgent.portalUnavailable";
+pub const MOBILE_RUN_SETUP_DOWNLOAD: &str = "mobileRunAgent.setupDownload";
+pub const MOBILE_RUN_SETUP_INSTALL: &str = "mobileRunAgent.setupInstall";
+pub const MOBILE_RUN_SETUP_TIMEOUT: &str = "mobileRunAgent.setupTimeout";
+pub const MOBILE_RUN_STARTUP_TIMEOUT: &str = "mobileRunAgent.startupTimeout";
+pub const MOBILE_RUN_DEVICE_TIMEOUT: &str = "mobileRunAgent.deviceTimeout";
+pub const MOBILE_RUN_ACCESSIBILITY: &str = "mobileRunAgent.accessibility";
+pub const MOBILE_RUN_KEYBOARD: &str = "mobileRunAgent.keyboard";
+pub const MOBILE_RUN_MODEL: &str = "mobileRunAgent.model";
+pub const MOBILE_RUN_FAILED: &str = "mobileRunAgent.failed";
+pub const MOBILE_RUN_PROTOCOL: &str = "mobileRunAgent.protocol";
+pub const MOBILE_RUN_BUSY: &str = "mobileRunAgent.busy";
+pub const MOBILE_RUN_STALE: &str = "mobileRunAgent.stale";
+pub const PHONE_RUNTIME: &str = "phoneAgent.runtime";
+pub const PHONE_DEVICE: &str = "phoneAgent.device";
+pub const PHONE_KEYBOARD: &str = "phoneAgent.keyboard";
+pub const PHONE_AUTH: &str = "phoneAgent.auth";
+pub const PHONE_TIMEOUT: &str = "phoneAgent.timeout";
+pub const PHONE_RATE: &str = "phoneAgent.rate";
+pub const PHONE_ACTION: &str = "phoneAgent.action";
+pub const PHONE_PROTOCOL: &str = "phoneAgent.protocol";
+pub const PHONE_FAILED: &str = "phoneAgent.failed";
+pub const PHONE_MODEL: &str = "phoneAgent.model";
+pub const PHONE_LIMITS: &str = "phoneAgent.limits";
+pub const PHONE_KEY: &str = "phoneAgent.key";
+pub const PHONE_BUSY: &str = "phoneAgent.busy";
+pub const PHONE_INPUT: &str = "phoneAgent.input";
+pub const PHONE_STALE: &str = "phoneAgent.stale";
+pub const PHONE_CREDENTIAL: &str = "phoneAgent.credential";
 // Stable IPC error codes. Keep the frontend backendErrorContract and catalogs in sync.
 pub const FILES_METADATA_NOT_UTF8: &str = "files.metadataNotUtf8";
 pub const FILES_INVALID_BATCH_METADATA: &str = "files.invalidBatchMetadata";
@@ -186,6 +223,22 @@ pub const METRICS_INVALID_UTIME: &str = "metrics.invalidUtime";
 pub const METRICS_KILL_FAILED: &str = "metrics.killFailed";
 pub const METRICS_MISSING_CPU_COUNTERS: &str = "metrics.missingCpuCounters";
 pub const METRICS_MISSING_CPU_DATA: &str = "metrics.missingCpuData";
+pub const MAESTRO_PROJECT: &str = "maestroTest.project";
+pub const MAESTRO_ENV: &str = "maestroTest.environment";
+pub const MAESTRO_PORT: &str = "maestroTest.port";
+pub const MAESTRO_STARTUP: &str = "maestroTest.startup";
+pub const MAESTRO_ADDRESS: &str = "maestroTest.address";
+pub const MAESTRO_AUTH: &str = "maestroTest.auth";
+pub const MAESTRO_MODE: &str = "maestroTest.mode";
+pub const MAESTRO_CONNECTION: &str = "maestroTest.connection";
+pub const MAESTRO_DEVICE: &str = "maestroTest.device";
+pub const MAESTRO_VERSION: &str = "maestroTest.version";
+pub const MAESTRO_STORAGE: &str = "maestroTest.storage";
+pub const MAESTRO_REPORT_OPEN: &str = "maestroTest.reportOpen";
+pub const MAESTRO_INPUT: &str = "maestroTest.input";
+pub const MAESTRO_PROTOCOL: &str = "maestroTest.protocol";
+pub const MAESTRO_REQUEST: &str = "maestroTest.request";
+pub const MAESTRO_BUSY: &str = "maestroTest.busy";
 pub const METRICS_MISSING_CPU_ROW: &str = "metrics.missingCpuRow";
 pub const METRICS_MISSING_MEM_AVAILABLE: &str = "metrics.missingMemAvailable";
 pub const METRICS_MISSING_MEM_TOTAL: &str = "metrics.missingMemTotal";
@@ -261,6 +314,57 @@ pub const WIFI_UNKNOWN_STATE: &str = "wifi.unknownState";
 
 #[cfg(test)]
 pub const ALL: &[&str] = &[
+    MOBILE_RUN_INPUT,
+    MOBILE_RUN_RUNTIME,
+    MOBILE_RUN_PLATFORM,
+    MOBILE_RUN_CONFIG,
+    MOBILE_RUN_CREDENTIAL,
+    MOBILE_RUN_KEY,
+    MOBILE_RUN_DEVICE,
+    MOBILE_RUN_PORTAL,
+    MOBILE_RUN_PORTAL_UNAVAILABLE,
+    MOBILE_RUN_SETUP_DOWNLOAD,
+    MOBILE_RUN_SETUP_INSTALL,
+    MOBILE_RUN_SETUP_TIMEOUT,
+    MOBILE_RUN_STARTUP_TIMEOUT,
+    MOBILE_RUN_DEVICE_TIMEOUT,
+    MOBILE_RUN_ACCESSIBILITY,
+    MOBILE_RUN_KEYBOARD,
+    MOBILE_RUN_MODEL,
+    MOBILE_RUN_FAILED,
+    MOBILE_RUN_PROTOCOL,
+    MOBILE_RUN_BUSY,
+    MOBILE_RUN_STALE,
+    MAESTRO_PROJECT,
+    MAESTRO_ENV,
+    MAESTRO_PORT,
+    MAESTRO_STARTUP,
+    MAESTRO_ADDRESS,
+    MAESTRO_AUTH,
+    MAESTRO_MODE,
+    MAESTRO_CONNECTION,
+    MAESTRO_DEVICE,
+    MAESTRO_VERSION,
+    MAESTRO_STORAGE,
+    MAESTRO_REPORT_OPEN,
+    MAESTRO_INPUT,
+    MAESTRO_PROTOCOL,
+    MAESTRO_REQUEST,
+    MAESTRO_BUSY,
+    PHONE_RUNTIME,
+    PHONE_DEVICE,
+    PHONE_KEYBOARD,
+    PHONE_AUTH,
+    PHONE_TIMEOUT,
+    PHONE_RATE,
+    PHONE_ACTION,
+    PHONE_PROTOCOL,
+    PHONE_FAILED,
+    PHONE_KEY,
+    PHONE_BUSY,
+    PHONE_INPUT,
+    PHONE_STALE,
+    PHONE_CREDENTIAL,
     FILES_METADATA_NOT_UTF8,
     FILES_INVALID_BATCH_METADATA,
     FILES_MISSING_BATCH_PATH,

@@ -11,6 +11,8 @@ dependencies = [
  "dirs",
  "log",
  "regex",
+ "reqwest",
+ "rustls",
  "serde",
  "serde_json",
  "sys-locale",
@@ -25,6 +27,7 @@ dependencies = [
  "tauri-plugin-updater",
  "tempfile",
  "tokio",
+ "uuid",
  "windows-sys 0.61.2",
 ]
 

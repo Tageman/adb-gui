@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import type { Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -26,7 +26,10 @@ function removeZxingCdnFallback(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
-  test: { setupFiles: ["./src/test/setup.ts"] },
+  test: {
+    setupFiles: ["./src/test/setup.ts"],
+    exclude: [...configDefaults.exclude, "**/.local/**"],
+  },
   plugins: [react(), tailwindcss(), removeZxingCdnFallback()],
 
   resolve: {
@@ -53,7 +56,7 @@ export default defineConfig(async () => ({
       : undefined,
     watch: {
       // 3. tell Vite to ignore watching `src-tauri`
-      ignored: ["**/src-tauri/**"],
+      ignored: ["**/src-tauri/**", "**/.local/**"],
     },
   },
 }));

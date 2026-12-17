@@ -1,10 +1,14 @@
 mod adb;
 mod commands;
 mod device_helper;
+mod device_task_coordinator;
 mod error;
 mod error_codes;
+mod maestro_test;
 #[cfg(target_os = "macos")]
 mod menu_locale;
+mod mobile_run;
+mod phone_agent;
 
 use std::time::Duration;
 use tauri::{AppHandle, Emitter};
@@ -183,12 +187,47 @@ pub fn run() {
             #[cfg(desktop)]
             app.handle()
                 .plugin(tauri_plugin_updater::Builder::new().build())?;
+            if let Err(failure) = maestro_test::restore(app.handle()) {
+                log::warn!("Maestro session restore: {}", failure.code);
+            }
+            #[cfg(windows)]
+            maestro_test::start_in_background();
             start_device_poll(app.handle());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            maestro_test::maestro_config,
+            maestro_test::model::maestro_model,
+            maestro_test::maestro_connect,
+            maestro_test::maestro_upload,
+            maestro_test::maestro_export_workbook,
+            maestro_test::maestro_query,
+            maestro_test::maestro_start,
+            maestro_test::maestro_web_start,
+            maestro_test::maestro_cancel,
+            maestro_test::maestro_snapshot,
+            maestro_test::maestro_download,
+            maestro_test::maestro_preview,
+            maestro_test::maestro_open_report,
+            phone_agent::phone_agent_config,
+            mobile_run::config::mobile_run_config,
+            mobile_run::config::mobile_run_save,
+            mobile_run::setup::mobile_run_setup_device,
+            mobile_run::mobile_run_start,
+            mobile_run::mobile_run_stop,
+            mobile_run::mobile_run_snapshot,
+            mobile_run::trace::mobile_run_step_detail,
+            mobile_run::requests::mobile_run_request_detail,
+            phone_agent::phone_agent_save_config,
+            phone_agent::phone_agent_clear_config,
+            phone_agent::phone_agent_preflight,
+            phone_agent::phone_agent_start,
+            phone_agent::phone_agent_stop,
+            phone_agent::phone_agent_respond,
+            phone_agent::phone_agent_snapshot,
             commands::device::get_adb_info,
             commands::device::list_devices,
+            commands::device::refresh_devices,
             commands::device::get_current_activity,
             commands::device_files::list_device_directory,
             commands::device_files::create_device_directory,
@@ -255,6 +294,8 @@ pub fn run() {
 
     app.run(|_app, event| match event {
         tauri::RunEvent::Exit => {
+            phone_agent::shutdown();
+            tauri::async_runtime::block_on(mobile_run::shutdown());
             adb::begin_shutdown(_app);
             if let Err(error) =
                 tauri::async_runtime::block_on(commands::logcat::shutdown_logcat_sessions())
@@ -266,8 +307,10 @@ pub fn run() {
             ) {
                 eprintln!("failed to stop device metrics during application exit: {error}");
             }
-            if let Err(error) = adb::shutdown_embedded_adb_server(_app) {
-                eprintln!("failed to stop bundled ADB server during application exit: {error}");
+            if !maestro_test::uses_adb() {
+                if let Err(error) = adb::shutdown_embedded_adb_server(_app) {
+                    eprintln!("failed to stop bundled ADB server during application exit: {error}");
+                }
             }
         }
         #[cfg(target_os = "macos")]

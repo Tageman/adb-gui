@@ -50,6 +50,9 @@ describe("useUiStore", () => {
         codegen: false,
         decoder: false,
         perf: false,
+        phoneagent: false,
+        mobilerunagent: false,
+        maestrotest: false,
       },
       logHeight: DEFAULT_LOG_HEIGHT,
       logMaximized: false,
@@ -71,6 +74,9 @@ describe("useUiStore", () => {
       codegen: true,
       decoder: false,
       perf: false,
+      phoneagent: false,
+      mobilerunagent: false,
+      maestrotest: false,
     });
   });
 
@@ -136,6 +142,9 @@ describe("useUiStore", () => {
         codegen: false,
         decoder: false,
         perf: false,
+        phoneagent: false,
+        mobilerunagent: false,
+        maestrotest: false,
       },
       logHeight: 420,
       toolOrder: [...DEFAULT_TOOL_ORDER],
@@ -152,6 +161,9 @@ describe("useUiStore", () => {
         codegen: false,
         decoder: false,
         perf: false,
+        phoneagent: false,
+        mobilerunagent: false,
+        maestrotest: false,
       },
       logHeight: 420,
       logMaximized: false,
@@ -243,3 +255,4 @@ describe("useUiStore", () => {
     expect(useUiStore.getState().toolOrder).toBe(before);
   });
 });
+

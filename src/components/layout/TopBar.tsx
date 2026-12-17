@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { DevicePicker } from "@/components/layout/DevicePicker";
 import { WifiConnectButton } from "@/components/WifiConnect";
-import { getAdbInfo, isTauriRuntime, listDevices } from "@/lib/tauri";
+import { getAdbInfo, isTauriRuntime, refreshConnectedDevices } from "@/lib/tauri";
 import { cn } from "@/lib/utils";
 import { useDeviceStore } from "@/store/device";
 import { useFeedbackStore, type ToastKind, type ToastMessage } from "@/store/feedback";
@@ -143,7 +143,7 @@ export function TopBar() {
     }
     setRefreshing(true);
     try {
-      const [info, nextDevices] = await Promise.all([getAdbInfo(), listDevices()]);
+      const [info, nextDevices] = await Promise.all([getAdbInfo(), refreshConnectedDevices()]);
       setAdbInfo(info);
       setDevices(nextDevices);
     } catch (error) {

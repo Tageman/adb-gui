@@ -13,10 +13,29 @@ import { SUPPORTED_IMAGE_EXTENSIONS } from "@/lib/codeDecoder";
 import { deviceDownloadDefaultName } from "@/lib/deviceFiles";
 import type { LogLevel } from "@/lib/logcat";
 import type { SaveBehavior, ScreenshotBehavior } from "@/lib/settings";
+import type { PhoneAgentConfig, PhoneAgentSnapshot, PhoneAgentLimits } from "@/lib/phoneAgent";
+
+export const phoneAgentConfig = () => invoke<PhoneAgentConfig>("phone_agent_config");
+export const phoneAgentSaveConfig = (apiKey: string, remember: boolean) => invoke<void>("phone_agent_save_config", { apiKey, remember });
+export const phoneAgentClearConfig = () => invoke<void>("phone_agent_clear_config");
+export const phoneAgentPreflight = (serial: string) => invoke<unknown>("phone_agent_preflight", { serial });
+export const phoneAgentStart = (requestId: string, serial: string, task: string, limits: PhoneAgentLimits) => invoke<PhoneAgentSnapshot>("phone_agent_start", { requestId, serial, task, limits });
+export const phoneAgentStop = (taskId: string) => invoke<PhoneAgentSnapshot>("phone_agent_stop", { taskId });
+export const phoneAgentRespond = (taskId: string, interventionId: string, decision: boolean) => invoke<PhoneAgentSnapshot>("phone_agent_respond", { taskId, interventionId, decision });
+export const phoneAgentSnapshot = () => invoke<PhoneAgentSnapshot | null>("phone_agent_snapshot");
+export async function onPhoneAgentUpdated(callback: (snapshot: PhoneAgentSnapshot) => void): Promise<UnlistenFn> {
+  return listen<PhoneAgentSnapshot>("phone-agent-updated", (event) => callback(event.payload));
+}
 
 async function invoke<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   try { return await nativeInvoke<T>(command, args); }
   catch (error) { throw toAppError(error); }
+}
+
+// Shared transport only. Engine state, configuration and events remain independent.
+export { invoke as invokeCommand };
+export async function listenNative<T>(eventName: string, callback: (payload: T) => void): Promise<UnlistenFn> {
+  return listen<T>(eventName, (event) => callback(event.payload));
 }
 
 export type DeviceClipboard = { kind: "text"; text: string } | { kind: "no_text" };
@@ -311,6 +330,10 @@ export async function getAdbInfo(): Promise<AdbInfo> {
 
 export async function listDevices(): Promise<DeviceInfo[]> {
   return invoke<DeviceInfo[]>("list_devices");
+}
+
+export async function refreshConnectedDevices(): Promise<DeviceInfo[]> {
+  return invoke<DeviceInfo[]>("refresh_devices");
 }
 
 export async function getCurrentActivity(serial: string): Promise<string> {
@@ -641,3 +664,4 @@ export async function onDragDrop(callback: (event: DragDropEvent) => void): Prom
     callback(event.payload);
   });
 }
+

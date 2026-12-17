@@ -22,6 +22,7 @@ import {
 function customized(): SettingsPreferences {
   const defaults = defaultSettings();
   return {
+    phoneAgent: { maxSteps: 77, timeoutSeconds: 900 },
     general: { startupPane: "files", checkUpdatesOnStartup: false },
     logcat: { ...defaults.logcat, softWrap: true, cozyRows: true },
     performance: { backgroundEnabled: true },
@@ -35,6 +36,13 @@ function customized(): SettingsPreferences {
 }
 
 describe("settings sections", () => {
+  it("marks and resets PhoneAgent limits without touching the secret configuration", () => {
+    const state = { ...defaultSettingsSnapshot(), preferences: { ...defaultSettings(), phoneAgent: { maxSteps: 100, timeoutSeconds: 1200 } } };
+    expect(hasSectionResetChanges("phoneagent", state)).toBe(true);
+    expect(modifiedRowIds(state)).toEqual(new Set(["phoneAgentMaxSteps", "phoneAgentTimeout"]));
+    expect(sectionResetPlan("phoneagent").settingsKeys).toEqual(["phoneAgent"]);
+    expect(resetSettingsSection(state.preferences, "phoneagent").phoneAgent).toEqual(defaultSettings().phoneAgent);
+  });
   it("does not offer a no-op section reset for an explicit language alone", () => {
     const state = { ...defaultSettingsSnapshot(), localePreference: "en" as const };
     expect(modifiedRowIds(state).has("language")).toBe(true);
@@ -49,7 +57,7 @@ describe("settings sections", () => {
     expect(hasSectionResetChanges("general", state)).toBe(true);
     expect(hasSectionResetChanges("logcat", state)).toBe(false);
   });
-  it("lists six sections in navigation order without a performance group", () => {
+  it("lists settings sections in navigation order without a performance group", () => {
     expect(SETTINGS_SECTIONS.map((section) => section.id)).toEqual([
       "general",
       "logcat",
@@ -57,6 +65,9 @@ describe("settings sections", () => {
       "files",
       "apps",
       "codegen",
+      "phoneagent",
+      "mobilerunagent",
+      "maestrotest",
     ]);
     expect(SETTINGS_SECTIONS.map((section) => section.label(zhCN))).toEqual([
       "通用",
@@ -65,6 +76,9 @@ describe("settings sections", () => {
       "文件",
       "应用",
       "生码",
+      "PhoneAgent",
+      "MobileRunAgent",
+      "Maestro 测试",
     ]);
     expect(new Set(SETTINGS_SECTIONS.map((section) => section.id)).size).toBe(
       SETTINGS_SECTIONS.length,
@@ -209,3 +223,4 @@ describe("settings rows", () => {
 function logcatCompact(base: ReturnType<typeof defaultSettingsSnapshot>) {
   return { ...base.preferences.logcat, columns: logcatPreset("compact") };
 }
+

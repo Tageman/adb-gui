@@ -7,6 +7,7 @@ import {
   type LogcatColumn,
 } from "@/lib/logcatView";
 import type { PaneId } from "@/lib/panes";
+import { DEFAULT_PHONE_AGENT_LIMITS, validPhoneAgentLimits, type PhoneAgentLimits } from "@/lib/phoneAgent";
 import {
   CODE_TYPE_OPTIONS,
   DEFAULT_GENERATOR_OPTIONS,
@@ -56,6 +57,9 @@ export const STARTUP_OPTIONS: ReadonlyArray<{
   { value: "codegen", label: (t: Messages) => t.shell.workspace.codegen },
   { value: "decoder", label: (t: Messages) => t.shell.workspace.decoder },
   { value: "perf", label: (t: Messages) => t.shell.workspace.perf },
+  { value: "phoneagent", label: (t: Messages) => t.shell.workspace.phoneagent },
+  { value: "mobilerunagent", label: (t: Messages) => t.shell.workspace.mobilerunagent },
+  { value: "maestrotest", label: (t: Messages) => t.shell.workspace.maestrotest },
 ];
 
 export interface SaveBehavior {
@@ -67,6 +71,7 @@ export interface ScreenshotBehavior extends SaveBehavior {
 }
 
 export interface SettingsPreferences {
+  phoneAgent: PhoneAgentLimits;
   general: { startupPane: "last" | PaneId; checkUpdatesOnStartup: boolean };
   logcat: {
     columns: Record<LogcatColumn, boolean>;
@@ -85,6 +90,7 @@ export interface SettingsPreferences {
 
 export function defaultSettings(): SettingsPreferences {
   return {
+    phoneAgent: { ...DEFAULT_PHONE_AGENT_LIMITS },
     general: { startupPane: "last", checkUpdatesOnStartup: true },
     logcat: {
       columns: { ...STANDARD_COLUMNS },
@@ -220,8 +226,18 @@ export function decodeSettings(raw: string | null): SettingsPreferences {
   const files = group(source.files);
   const apps = group(source.apps);
   const codegen = group(source.codegen);
+  const phoneAgent = group(source.phoneAgent);
+  const limits = {
+    maxSteps: phoneAgent.maxSteps === undefined ? defaults.phoneAgent.maxSteps : phoneAgent.maxSteps,
+    timeoutSeconds: phoneAgent.timeoutSeconds === undefined ? defaults.phoneAgent.timeoutSeconds : phoneAgent.timeoutSeconds,
+  };
+  if (typeof limits.maxSteps !== "number" || typeof limits.timeoutSeconds !== "number"
+    || !validPhoneAgentLimits(limits as PhoneAgentLimits)) {
+    throw new AppError("settings.invalidField", { key: "phoneAgent" });
+  }
+  const removedStartupPanes: readonly unknown[] = ["mobileagentv2", "artemisagent", "mobileuseagent", "probeagent", "saagent"];
   const startupPane =
-    general.startupPane === undefined
+    general.startupPane === undefined || removedStartupPanes.includes(general.startupPane)
       ? defaults.general.startupPane
       : general.startupPane;
   const startup = STARTUP_OPTIONS.find(
@@ -229,6 +245,7 @@ export function decodeSettings(raw: string | null): SettingsPreferences {
   );
   if (!startup) throw new AppError("settings.invalidStartup", {});
   return {
+    phoneAgent: limits as PhoneAgentLimits,
     capture: {
       directory: captureDirectory === undefined ? null : captureDirectory,
     },
@@ -329,3 +346,4 @@ export function logcatPreset(
 ): Record<LogcatColumn, boolean> {
   return { ...(format === "standard" ? STANDARD_COLUMNS : COMPACT_COLUMNS) };
 }
+

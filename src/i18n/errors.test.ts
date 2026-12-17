@@ -4,6 +4,14 @@ import { zhCN } from "./messages/zh-CN";
 import { AppError, toAppError, translateError } from "./errors";
 
 describe("error boundary", () => {
+  it("explains Portal failure reasons without treating every failure as a disabled service", () => {
+    const error = { code: "mobileRunAgent.portalUnavailable", params: { reason: "invalid_state", attempts: 1 } };
+    expect(translateError(error, zhCN)).toContain("格式不兼容");
+    expect(translateError(error, en)).toContain("incompatible UI data");
+    expect(translateError({ ...error, params: { reason: "timeout" } }, zhCN)).toContain("读取持续超时");
+    expect(translateError({ ...error, params: { reason: "restore_failed" } }, zhCN)).toContain("设置恢复失败");
+    expect(translateError({ code: error.code }, en)).toContain("could not be reached");
+  });
   it("keeps raw diagnostics and translates retained causes at rendering time", () => {
     const payload = toAppError(
       new AppError(

@@ -13,6 +13,7 @@ pub fn adb_connect(app: AppHandle, address: String) -> Result<String, AppError> 
 
 #[tauri::command]
 pub fn adb_disconnect(app: AppHandle, address: String) -> Result<String, AppError> {
+    crate::phone_agent::check_device_operation(&address, &["usb"])?;
     let addr = normalize_address(&address)?;
     run_adb(&app, &["disconnect", &addr]).map(|output| output.trim().to_string())
 }

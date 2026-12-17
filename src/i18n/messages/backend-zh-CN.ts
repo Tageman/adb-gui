@@ -1,6 +1,66 @@
 import type { BackendErrorMessages } from "../backendErrorContract";
 
 export const backendErrorsZh = {
+  "maestroTest.project": () => "未找到 Maestro 项目目录。请将 maestro-llm-test-platform 放在 adb-gui-work 同级，或设置 ADB_GUI_MAESTRO_ROOT。",
+  "maestroTest.environment": () => "缺少 Maestro 的 Windows 配置或 Python 虚拟环境。",
+  "maestroTest.port": () => "本地服务地址已被占用。请检查该端口上的服务。",
+  "maestroTest.startup": () => "Maestro 未就绪。请查看服务日志后重试。",
+  "maestroTest.address": () => "请输入本机 HTTP 地址，例如 http://127.0.0.1:8000。",
+  "maestroTest.auth": () => "Maestro 服务身份验证失败。请确认服务和 ADB GUI 使用同一 Windows 账号。",
+  "maestroTest.mode": () => "该地址运行的是独立版 Maestro。请关闭它或改用其他端口。",
+  "maestroTest.connection": () => "无法连接本地 Maestro 服务。",
+  "maestroTest.device": () => "请确认所选模拟器在线且目标应用已安装。",
+  "maestroTest.version": () => "应用版本已变化。请刷新应用列表并重新确认目标。",
+  "maestroTest.storage": () => "无法读取或保存 Maestro 本地文件。",
+  "maestroTest.reportOpen": ({ path }) => `报告已保存到 ${path}，系统无法自动打开。`,
+  "maestroTest.input": () => "请选择有效的工作簿或运行项目。",
+  "maestroTest.protocol": () => "本地 Maestro 服务返回了无效响应。",
+  "maestroTest.request": () => "本地 Maestro 服务拒绝了请求。",
+  "maestroTest.busy": () => "请等待当前设备任务结束。",
+  "mobileRunAgent.input": () => "请检查任务内容和所选设备。",
+  "mobileRunAgent.runtime": () => "MobileRun 运行环境未准备或无法启动。请在项目目录执行 pnpm mobilerun:prepare。",
+  "mobileRunAgent.platform": () => "当前 MobileRunAgent 接入支持 Windows 桌面端。",
+  "mobileRunAgent.config": () => "请检查服务地址、模型名、步数和时长。服务地址支持 HTTPS 和本机 HTTP。",
+  "mobileRunAgent.credential": () => "无法读取或保存 MobileRunAgent 的 Windows 凭据。",
+  "mobileRunAgent.key": () => "请在设置中填写 MobileRunAgent 的 API Key。更换服务地址后需重新填写。",
+  "mobileRunAgent.device": () => "MobileRun 无法连接当前 Android 设备。请检查设备是否在线。",
+  "mobileRunAgent.setupDownload": () => "Portal 安装包下载或校验失败。请检查本机能否访问 GitHub 后重试。",
+  "mobileRunAgent.setupInstall": () => "Portal 安装失败。请检查设备连接、可用空间和手机上的安装确认。",
+  "mobileRunAgent.setupTimeout": () => "设备服务配置超时。请检查网络和手机上的提示，再重试。",
+  "mobileRunAgent.startupTimeout": () => "MobileRun 启动或加载超时。请重启 ADB GUI 后再试。",
+  "mobileRunAgent.deviceTimeout": () => "MobileRun 等待设备或屏幕数据超时。请检查设备连接和 Portal 服务。",
+  "mobileRunAgent.portal": () => "当前设备未安装 MobileRun Portal。请先为此设备完成 Portal 设置。",
+  "mobileRunAgent.portalUnavailable": ({ reason }: { reason?: string }) => {
+    if (reason === "invalid_state") return "Portal 返回的界面数据格式不兼容，请检查 Portal 与运行环境版本。";
+    if (reason === "restore_failed") return "Portal 服务设置恢复失败，请在设备上检查无障碍服务状态。";
+    if (reason === "settings_write_failed") return "设备未允许重新绑定 Portal 服务，请在设备上关闭后重新开启该服务。";
+    if (reason === "timeout") return "Portal 界面读取持续超时，连接重试和恢复流程已结束。";
+    return "MobileRun Portal 暂时无法连接。请查看诊断信息，并检查设备上的 Portal 服务。";
+  },
+  "mobileRunAgent.accessibility": () => "请在当前设备上开启 MobileRun Portal 的无障碍服务。",
+  "mobileRunAgent.keyboard": () => "请在当前设备上启用 Mobilerun Keyboard 输入法。",
+  "mobileRunAgent.model": () => "模型请求失败。请检查服务地址、API Key、模型名和工具调用支持。",
+  "mobileRunAgent.failed": () => "MobileRun 未完成任务。请查看任务结果和诊断信息。",
+  "mobileRunAgent.protocol": () => "MobileRun 进程未返回有效任务结果。请检查运行环境。",
+  "mobileRunAgent.busy": () => "已有 Agent 任务正在执行。请等待当前任务结束。",
+  "mobileRunAgent.stale": () => "当前任务已结束或已切换。",
+  "phoneAgent.runtime": () => "PhoneAgent 运行环境不可用，请先准备运行环境。",
+  "phoneAgent.device": () => "任务设备已断开或未授权。",
+  "phoneAgent.keyboard": () => "请在当前手机启用 ADB Keyboard 输入法。",
+  "phoneAgent.auth": () => "智谱 API Key 验证失败，请在设置中更新。",
+  "phoneAgent.timeout": () => "任务已超时，不会继续执行后续操作。",
+  "phoneAgent.rate": () => "模型服务请求受限，请稍后重试。",
+  "phoneAgent.action": () => "手机操作失败，任务已停止。",
+  "phoneAgent.protocol": () => "任务返回了无法识别的动作或响应。",
+  "phoneAgent.failed": () => "PhoneAgent 任务执行失败。",
+  "phoneAgent.model": () => "模型服务请求失败，请查看下方诊断信息。",
+  "phoneAgent.limits": () => "任务限制无效：步数须为 1–500，时长须为 1–120 分钟的整数。",
+  "phoneAgent.key": () => "请在设置中填写有效的智谱 API Key。",
+  "phoneAgent.busy": () => "已有 Agent 任务正在执行，请等待结束或主动停止该任务。",
+  "phoneAgent.input": () => "任务输入或请求标识无效。",
+  "phoneAgent.stale": () => "任务或确认请求已经失效。",
+  "phoneAgent.credential": () => "系统安全凭据存储不可用，请仅在当前会话使用密钥。",
+
   "capture.picturesUnavailable": () =>
     "无法解析系统图片目录, 请在设置中选择保存目录",
   "capture.absoluteDirectory": () => "本机保存目录必须是绝对路径",
@@ -310,3 +370,4 @@ export const backendDialogsZh = {
   }) =>
     `放弃当前未保存录屏并删除设备源文件?\n${serial}\n${remotePath}\n删除后无法恢复.`,
 };
+

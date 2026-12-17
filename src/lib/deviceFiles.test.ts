@@ -49,7 +49,7 @@ describe("device file helpers", () => {
     expect(formatDeviceFileSize(1536)).toBe("1.5 KiB");
     expect(deviceFileTypeLabel(imageEntry, zhCN)).toBe("PNG");
     expect(deviceFileTypeLabel({ ...imageEntry, kind: "directory" }, zhCN)).toBe("文件夹");
-    expect(localFileName("C:\\Users\\qi\\photo.png")).toBe("photo.png");
+    expect(localFileName("C:\\Users\\Example\\photo.png")).toBe("photo.png");
   });
 
   it("creates Windows-safe default names for device downloads", () => {

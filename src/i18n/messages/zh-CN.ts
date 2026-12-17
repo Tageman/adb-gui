@@ -1,3 +1,5 @@
+import { mobileRunAgentZh } from "./mobile-run-agent-zh-CN";
+import { phoneAgentZh } from "./phone-agent-zh-CN";
 import { backendErrorsZh, backendDialogsZh } from "./backend-zh-CN";
 import { toolErrorsZh } from "./tools-zh-CN";
 import { toolMessagesZh } from "./tools-zh-CN";
@@ -5,6 +7,8 @@ import { streamMessagesZh, streamErrorsZh } from "./streams-zh-CN";
 import type { ErrorMessages } from "../errorContract";
 
 export const zhCN = {
+  mobileRunAgent: mobileRunAgentZh,
+  phoneAgent: phoneAgentZh,
   common: {
     close: "关闭",
     cancel: "取消",
@@ -25,6 +29,9 @@ export const zhCN = {
       files: "文件",
       codegen: "生码",
       decoder: "解码",
+      phoneagent: "PhoneAgent",
+      mobilerunagent: "MobileRunAgent",
+      maestrotest: "Maestro 测试",
       perf: "性能",
       index: "工作区索引",
       hideLogs: "隐藏日志",
@@ -359,3 +366,4 @@ export const zhCN = {
     "settings.invalidField": ({ key }) => `设置字段 ${key} 无效`,
   } satisfies ErrorMessages,
 };
+

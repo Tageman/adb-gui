@@ -58,6 +58,7 @@ pub async fn set_device_clipboard(
     serial: String,
     text: String,
 ) -> Result<(), AppError> {
+    crate::phone_agent::check_device_operation(&serial, &["push"])?;
     run(&app, &serial, Some(&text)).await.map(|_| ())
 }
 

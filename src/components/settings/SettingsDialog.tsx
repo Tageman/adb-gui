@@ -1,3 +1,6 @@
+import { MaestroSettings } from "@/components/maestro-test/MaestroSettings";
+import { PhoneAgentSection } from "@/components/settings/sections/PhoneAgentSection";
+import { MobileRunAgentSection } from "@/components/settings/sections/MobileRunAgentSection";
 import { AppError, toAppError } from "@/i18n/errors";
 import { useLocaleStore } from "@/store/locale";
 import { useT, errorText } from "@/i18n";
@@ -11,7 +14,9 @@ import {
 } from "react";
 import {
   AppWindow,
+  Bot,
   Camera,
+  ClipboardCheck,
   Files,
   QrCode,
   RotateCcw,
@@ -46,6 +51,9 @@ import { useThemeStore } from "@/store/theme";
 import { DEFAULT_LOG_OPEN_BY_PANE, useUiStore, type PaneId } from "@/store/ui";
 
 const SECTION_ICONS: Record<SettingsSection, typeof SlidersHorizontal> = {
+  phoneagent: Bot,
+  mobilerunagent: Bot,
+  maestrotest: ClipboardCheck,
   general: SlidersHorizontal,
   logcat: ScrollText,
   capture: Camera,
@@ -56,6 +64,9 @@ const SECTION_ICONS: Record<SettingsSection, typeof SlidersHorizontal> = {
 
 function SectionContent({ section }: { section: SettingsSection }) {
   switch (section) {
+    case "phoneagent": return <PhoneAgentSection />;
+    case "mobilerunagent": return <MobileRunAgentSection />;
+    case "maestrotest": return <MaestroSettings />;
     case "general":
       return <GeneralSection />;
     case "logcat":
@@ -472,3 +483,4 @@ export function SettingsDialog() {
     </dialog>
   );
 }
+

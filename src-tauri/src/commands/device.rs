@@ -7,6 +7,9 @@ use tauri::AppHandle;
 
 use crate::adb;
 
+#[cfg(windows)]
+mod mumu;
+
 const MDNS_CONNECT_SERVICE_SUFFIXES: [&str; 2] = ["._adb-tls-connect._tcp", "._adb._tcp"];
 
 static DEVICE_ID_CACHE: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();
@@ -53,6 +56,7 @@ pub fn run_adb_with_serial(
     serial: &str,
     args: &[&str],
 ) -> Result<String, AppError> {
+    crate::phone_agent::check_device_operation(serial, args)?;
     let mut full_args = vec!["-s", serial];
     full_args.extend_from_slice(args);
     run_adb(app, &full_args)
@@ -70,6 +74,7 @@ pub fn run_adb_output_with_serial(
     serial: &str,
     args: &[&str],
 ) -> Result<Output, AppError> {
+    crate::phone_agent::check_device_operation(serial, args)?;
     let mut full_args = vec!["-s", serial];
     full_args.extend_from_slice(args);
     run_adb_output(app, &full_args)
@@ -108,7 +113,23 @@ pub fn get_adb_info(app: AppHandle) -> Result<serde_json::Value, AppError> {
 
 #[tauri::command]
 pub async fn list_devices(app: AppHandle) -> Result<Vec<DeviceInfo>, AppError> {
+    load_device_list(app, false).await
+}
+
+#[tauri::command]
+pub async fn refresh_devices(app: AppHandle) -> Result<Vec<DeviceInfo>, AppError> {
+    load_device_list(app, true).await
+}
+
+async fn load_device_list(
+    app: AppHandle,
+    _discover_mumu: bool,
+) -> Result<Vec<DeviceInfo>, AppError> {
     let _guard = device_list_lock().lock().await;
+    #[cfg(windows)]
+    if _discover_mumu {
+        mumu::connect_running_instances(&app).await;
+    }
     tauri::async_runtime::spawn_blocking(move || list_devices_blocking(&app))
         .await
         .map_err(|error| {

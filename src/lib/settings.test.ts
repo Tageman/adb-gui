@@ -7,6 +7,15 @@ import {
 } from "@/lib/settings";
 
 describe("settings migration", () => {
+  it("defaults missing PhoneAgent settings without rewriting old stored data", () => {
+    expect(decodeSettings('{"version":1,"settings":{}}').phoneAgent).toEqual({ maxSteps: 30, timeoutSeconds: 600 });
+  });
+  it.each([
+    { maxSteps: 0 }, { maxSteps: 501 }, { maxSteps: 1.5 }, { maxSteps: "30" }, { maxSteps: true },
+    { timeoutSeconds: 0 }, { timeoutSeconds: 59 }, { timeoutSeconds: 7201 }, { timeoutSeconds: 61 }, { timeoutSeconds: "600" },
+  ])("rejects invalid PhoneAgent limits: %j", (phoneAgent) => {
+    expect(() => decodeSettings(JSON.stringify({ version: 1, settings: { phoneAgent } }))).toThrow("settings.invalidField");
+  });
   it("passes the current version through untouched", () => {
     const stored = { recording: { openAfterSave: false } };
     expect(migrateSettings(SETTINGS_VERSION, stored)).toEqual(stored);

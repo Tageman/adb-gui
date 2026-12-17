@@ -450,6 +450,10 @@
   }
 
   const COMMANDS = {
+    // Shared documentation fixtures never execute PhoneAgent tasks. The dedicated
+    // PhoneAgent smoke fixture supplies deterministic task events when needed.
+    phone_agent_config: () => ({ configured: false, remembered: false, credential_available: false }),
+    phone_agent_snapshot: () => null,
     resolve_capture_directory: ({ destination }) => destination.kind === "directory" ? destination.path : "/Users/dev/Downloads",
     get_adb_info: () => ({
       path: "/Users/dev/Library/Android/sdk/platform-tools/adb",

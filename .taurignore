@@ -1,0 +1,7 @@
+# Python imports must not restart the desktop application during a task.
+# Match SDK, virtual-environment and embedded-runtime caches, including temp pyc files.
+**/__pycache__/**
+**/*.pyc
+**/*.pyo
+**/*.pyc.*
+**/.local/**

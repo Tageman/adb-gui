@@ -84,6 +84,14 @@ pub fn resolve_adb_path(app: &AppHandle) -> Result<String, AppError> {
     Ok(path)
 }
 
+#[cfg(all(debug_assertions, target_os = "windows"))]
+fn development_adb_path() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("resources")
+        .join("windows")
+        .join("adb.exe")
+}
+
 fn find_adb(app: &AppHandle) -> Result<String, AppError> {
     if let Ok(p) = which_adb() {
         return Ok(p);
@@ -108,6 +116,17 @@ fn find_adb(app: &AppHandle) -> Result<String, AppError> {
         };
         if candidate.exists() {
             return Ok(candidate.to_string_lossy().to_string());
+        }
+    }
+
+    // Tauri copies bundled resources into target/debug before each build.
+    // A surviving logcat client can lock that destination on Windows even after
+    // the dev window exits. Run the checkout's ADB in development instead.
+    #[cfg(all(debug_assertions, target_os = "windows"))]
+    {
+        let development_adb = development_adb_path();
+        if development_adb.is_file() {
+            return Ok(development_adb.to_string_lossy().into_owned());
         }
     }
 
@@ -249,6 +268,10 @@ pub fn get_adb_version(app: &AppHandle, adb_path: &str) -> String {
 }
 
 pub fn adb_source(adb_path: &str, app: &AppHandle) -> String {
+    #[cfg(all(debug_assertions, target_os = "windows"))]
+    if windows_paths_equal(Path::new(adb_path), &development_adb_path()) {
+        return "embedded".into();
+    }
     let resource_dir = app
         .path()
         .resource_dir()
@@ -353,6 +376,24 @@ fn stop_adb_server_at_path(app: &AppHandle, adb_path: &Path) -> Result<(), AppEr
 
 #[cfg(windows)]
 fn windows_process_ids_at_path(expected_path: &Path) -> Result<Vec<u32>, AppError> {
+    Ok(windows_process_ids_by_name(&["adb.exe"])?
+        .into_iter()
+        .filter(|id| {
+            process_image_path(*id).is_some_and(|path| windows_paths_equal(&path, expected_path))
+        })
+        .collect())
+}
+
+#[cfg(windows)]
+pub(crate) fn windows_process_paths_by_name(names: &[&str]) -> Result<Vec<PathBuf>, AppError> {
+    Ok(windows_process_ids_by_name(names)?
+        .into_iter()
+        .filter_map(process_image_path)
+        .collect())
+}
+
+#[cfg(windows)]
+fn windows_process_ids_by_name(names: &[&str]) -> Result<Vec<u32>, AppError> {
     // SAFETY: the returned snapshot handle is validated and owned until this function returns.
     let snapshot = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };
     if snapshot == INVALID_HANDLE_VALUE {
@@ -369,12 +410,12 @@ fn windows_process_ids_at_path(expected_path: &Path) -> Result<Vec<u32>, AppErro
     // SAFETY: entry has the required size and remains valid for the complete enumeration.
     let mut has_entry = unsafe { Process32FirstW(snapshot.0, &mut entry) } != 0;
     while has_entry {
-        if process_entry_name(&entry).eq_ignore_ascii_case("adb.exe") {
-            if let Some(path) = process_image_path(entry.th32ProcessID) {
-                if windows_paths_equal(&path, expected_path) {
-                    matches.push(entry.th32ProcessID);
-                }
-            }
+        let name = process_entry_name(&entry);
+        if names
+            .iter()
+            .any(|expected| name.eq_ignore_ascii_case(expected))
+        {
+            matches.push(entry.th32ProcessID);
         }
         // SAFETY: snapshot and entry remain valid until the loop completes.
         has_entry = unsafe { Process32NextW(snapshot.0, &mut entry) } != 0;
@@ -448,16 +489,16 @@ mod tests {
     #[test]
     fn windows_path_matching_is_case_insensitive_and_exact() {
         assert!(windows_paths_equal(
-            Path::new(r"C:\Users\Gin\AppData\Local\ADB GUI\windows\adb.exe"),
-            Path::new(r"c:\users\gin\appdata\local\adb gui\WINDOWS\ADB.EXE")
+            Path::new(r"C:\Users\Example\AppData\Local\ADB GUI\windows\adb.exe"),
+            Path::new(r"c:\users\Example\appdata\local\adb gui\WINDOWS\ADB.EXE")
         ));
         assert!(!windows_paths_equal(
             Path::new(r"C:\Android\platform-tools\adb.exe"),
-            Path::new(r"C:\Users\Gin\AppData\Local\ADB GUI\windows\adb.exe")
+            Path::new(r"C:\Users\Example\AppData\Local\ADB GUI\windows\adb.exe")
         ));
         assert!(!windows_paths_equal(
-            Path::new(r"C:\Users\Gin\AppData\Local\ADB GUI\windows\adb-old.exe"),
-            Path::new(r"C:\Users\Gin\AppData\Local\ADB GUI\windows\adb.exe")
+            Path::new(r"C:\Users\Example\AppData\Local\ADB GUI\windows\adb-old.exe"),
+            Path::new(r"C:\Users\Example\AppData\Local\ADB GUI\windows\adb.exe")
         ));
     }
 }

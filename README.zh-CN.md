@@ -7,7 +7,9 @@
 
 [English](README.md) | **简体中文**
 
-面向日常 `adb` 工作的跨平台桌面工作台: 统一的设备上下文, 六个各司其职的工作区, 以及一个跟着你走的 Logcat 面板.
+面向日常 `adb` 工作的跨平台桌面工作台: 统一的设备上下文, 七个各司其职的工作区, 以及一个跟着你走的 Logcat 面板.
+
+当前工作版本已加入 PhoneAgent，使用固定版本的 Open-AutoGLM 与智谱 AutoGLM Phone。API Key 位于原有“设置 → PhoneAgent”，启动前请阅读 [PhoneAgent 使用、开发与验证说明](docs/phoneagent.md)。
 
 [![最新版本](https://img.shields.io/github/v/release/zechuan-start/adb-gui?label=release)](https://github.com/zechuan-start/adb-gui/releases/latest)
 [![许可证](https://img.shields.io/github/license/zechuan-start/adb-gui)](LICENSE)
@@ -37,6 +39,9 @@
 | 04 | 生码 | 批量生成二维码和 Code 128 条形码 |
 | 05 | 解码 | 从图片文件、拖拽或剪贴板截图中反向解码 |
 | 06 | 性能 | 实时 CPU、内存、电池和进程占用 |
+| 07 | PhoneAgent | 自然语言手机任务、执行步骤、人工接管和停止 |
+| 08 | MobileRunAgent | 自然语言手机任务、视觉与推理模式、设备服务配置 |
+| 09 | Maestro 测试 | 导入 Excel、选择执行应用、审核脚本、运行与导出证据 |
 | — | 日志 | 带查询语法的实时 Logcat 面板, 所有工作区共用 |
 
 ## 功能介绍
@@ -193,6 +198,22 @@ pnpm test:browser
 
 推荐使用 [VS Code](https://code.visualstudio.com/), 并安装 [Tauri 扩展](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) 和 [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer).
 
+### MobileRunAgent（Windows）
+
+使用 Python 3.11–3.13，在项目目录运行 `pnpm mobilerun:prepare`，然后运行 `pnpm tauri dev`。在 **设置 → MobileRunAgent** 填写 OpenAI 兼容服务地址、模型名和 API Key。模型需要支持 Chat Completions 工具调用。开启截图时还需要支持图片输入。
+
+在顶部选中目标 Android 设备，再到 **设置 → MobileRunAgent** 点击 **一键配置设备服务**。如果设备要求手动授权，按结果提示完成操作。设备就绪后，从左侧打开 **MobileRunAgent** 发送任务。手动配置步骤见 [MobileRun 设备设置](https://docs.mobilerun.ai/framework/guides/device-setup)。
+
+### Maestro 测试（Windows）
+
+在 `adb-gui-work` 运行 `pnpm tauri dev`。ADB GUI 会从同级的 `maestro-llm-test-platform` 在后台启动本地服务，或复用已在线的桌面模式服务。Maestro 继续使用项目中已配置的 Python、Java、ADB 和 Maestro CLI。项目放在其他目录时，可将 `ADB_GUI_MAESTRO_ROOT` 指向 Maestro 项目根目录。
+
+后台服务可在重新打开 ADB GUI 时继续复用。若端口 8000 被独立版 Maestro 占用，关闭独立版后，在 **设置 → Maestro 测试** 点击「测试连接并保存」即可重试。服务启动日志保存在 `%LOCALAPPDATA%\adb-gui\maestro-service.log`。
+
+在 ADB GUI 顶部选择在线模拟器，打开左侧 **Maestro 测试** 并导入 Excel。默认服务地址为 `http://127.0.0.1:8000`，可在 **设置 → Maestro 测试** 测试连接。工作簿的 `Config.app_id` 可留空，由页面选择已安装应用。执行设备来自顶部选择器，`Config.android_device_id` 可从工作簿中删除。应用确认后生成与复核脚本，启动测试，在结果页保存 Excel 或打开 HTML 报告。
+
+Windows 安装版可以使用同一准备脚本，指定 `-RuntimePath "$env:LOCALAPPDATA\com.qi.adb-gui\mobilerun"`。运行时依赖在本地准备，安装包中包含任务桥接脚本。
+
 ## 打包与发布
 
 - 手动运行 `Package` workflow 可以构建供下载的 workflow artifacts, 但不会发布正式版本.
@@ -203,3 +224,4 @@ pnpm test:browser
 ## 许可证
 
 [GNU Affero General Public License v3.0](LICENSE)
+

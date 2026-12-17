@@ -7,6 +7,9 @@ import { DEFAULT_TOOL_ORDER, sameToolOrder, type ToolModuleId } from "@/lib/tool
 import type { Theme } from "@/store/theme";
 
 export type SettingsSection =
+  | "phoneagent"
+  | "mobilerunagent"
+  | "maestrotest"
   | "general"
   | "logcat"
   | "capture"
@@ -252,6 +255,15 @@ export const SETTINGS_SECTIONS: ReadonlyArray<SettingsSectionMeta> = [
       },
     ],
   },
+  { id: "phoneagent", label: (m) => m.phoneAgent.title, rows: [
+    { id: "phoneAgentMaxSteps", label: (m) => m.phoneAgent.maxStepsLabel, description: (m) => m.phoneAgent.maxStepsDescription,
+      modified: (state, defaults) => state.preferences.phoneAgent.maxSteps !== defaults.preferences.phoneAgent.maxSteps },
+    { id: "phoneAgentTimeout", label: (m) => m.phoneAgent.timeoutLabel, description: (m) => m.phoneAgent.timeoutDescription,
+      modified: (state, defaults) => state.preferences.phoneAgent.timeoutSeconds !== defaults.preferences.phoneAgent.timeoutSeconds },
+    { id: "phoneAgentKey", label: (m) => m.phoneAgent.keyLabel, description: (m) => m.phoneAgent.keyDescription }
+  ] },
+  { id: "mobilerunagent", label: (m) => m.mobileRunAgent.title, rows: [] },
+  { id: "maestrotest", label: (m) => m.shell.workspace.maestrotest, rows: [] },
 ];
 
 export function findSettingsSection(id: SettingsSection): SettingsSectionMeta {
@@ -307,6 +319,9 @@ export interface SectionResetPlan {
 }
 
 const RESET_PLANS: Readonly<Record<SettingsSection, SectionResetPlan>> = {
+  mobilerunagent: { settingsKeys: [], resetTheme: false, resetLogPanes: false, resetToolOrder: false },
+  maestrotest: { settingsKeys: [], resetTheme: false, resetLogPanes: false, resetToolOrder: false },
+  phoneagent: { settingsKeys: ["phoneAgent"], resetTheme: false, resetLogPanes: false, resetToolOrder: false },
   general: {
     settingsKeys: ["general", "performance"],
     resetTheme: true,
@@ -372,3 +387,4 @@ export function resetSettingsSection(
   }
   return reset;
 }
+

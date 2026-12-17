@@ -120,6 +120,7 @@ pub async fn create_device_directory(
     parent_path: String,
     name: String,
 ) -> Result<DeviceFileEntry, AppError> {
+    crate::phone_agent::check_device_operation(&serial, &["push"])?;
     let parent_path = normalize_device_path(&parent_path)?;
     validate_device_name(&name)?;
 
@@ -146,6 +147,7 @@ pub async fn upload_device_file(
     local_path: String,
     remote_dir: String,
 ) -> Result<DeviceTransferResult, AppError> {
+    crate::phone_agent::check_device_operation(&serial, &["push"])?;
     let remote_dir = normalize_device_path(&remote_dir)?;
 
     tauri::async_runtime::spawn_blocking(move || {
@@ -348,6 +350,7 @@ fn parse_directory_records(
             .filter(|rows| !rows.is_empty())
             .ok_or_else(|| AppError::new(codes::FILES_INVALID_BATCH_METADATA))?;
         for row in rows.split('\n') {
+            let row = row.strip_suffix('\r').unwrap_or(row);
             let path = fields
                 .next()
                 .ok_or_else(|| AppError::new(codes::FILES_MISSING_BATCH_PATH))?;
@@ -934,6 +937,24 @@ mod tests {
         assert_eq!(entries[1].name, "图片");
         assert_eq!(entries[1].kind, DeviceFileKind::Directory);
         assert_eq!(entries[2].name, ".hidden");
+    }
+
+    #[test]
+    fn parses_crlf_metadata_without_changing_path_bytes() {
+        let output = concat!(
+            "81a4 4 1700000000\r\n41ed 4096 -1\r\n\0",
+            "/sdcard/Download/line\r\nbreak.txt\0",
+            "/sdcard/Download/tail\r\0",
+            "81a4 8 1700000002\n\0/sdcard/Download/a\0"
+        );
+
+        let entries = parse_directory_records(output.as_bytes(), "/sdcard/Download").unwrap();
+        assert_eq!(entries.len(), 3);
+        assert_eq!(entries[0].name, "line\r\nbreak.txt");
+        assert_eq!(entries[0].modified_at, 1700000000);
+        assert_eq!(entries[1].name, "tail\r");
+        assert_eq!(entries[1].modified_at, -1);
+        assert_eq!(entries[2].modified_at, 1700000002);
     }
 
     #[test]

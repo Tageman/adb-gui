@@ -16,6 +16,33 @@ function storage(initial: string | null = null) {
 }
 
 describe("settings persistence", () => {
+  it.each(["mobileagentv2", "artemisagent", "mobileuseagent", "probeagent", "saagent"])(
+    "falls back from the retired %s startup pane while keeping saved preferences",
+    (startupPane) => {
+      const limits = { maxSteps: 120, timeoutSeconds: 3600 };
+      const preferences = decodeSettings(JSON.stringify({
+        version: 1,
+        settings: {
+          general: { startupPane, checkUpdatesOnStartup: false },
+          phoneAgent: limits,
+        },
+      }));
+      expect(preferences.general).toEqual({ startupPane: "last", checkUpdatesOnStartup: false });
+      expect(preferences.phoneAgent).toEqual(limits);
+    },
+  );
+
+  it("persists PhoneAgent limits and resets only that group's nonsecret preferences", () => {
+    const disk = storage();
+    const store = createSettingsStore(() => disk);
+    store.getState().update("phoneAgent", { maxSteps: 120, timeoutSeconds: 3600 });
+    const restarted = createSettingsStore(() => disk);
+    expect(restarted.getState().preferences.phoneAgent).toEqual({ maxSteps: 120, timeoutSeconds: 3600 });
+    expect(restarted.getState().preferences.general).toEqual(defaultSettings().general);
+    restarted.getState().resetSection("phoneagent");
+    expect(createSettingsStore(() => disk).getState().preferences.phoneAgent).toEqual(defaultSettings().phoneAgent);
+    expect(disk.setItem.mock.calls.every(([, text]) => !text.includes("apiKey"))).toBe(true);
+  });
   it("keeps a common capture directory across restart with independent directory and group resets", () => {
     const disk = storage('{"version":1,"settings":{"recording":{"openAfterSave":false}}}');
     const store = createSettingsStore(() => disk);

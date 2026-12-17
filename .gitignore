@@ -30,3 +30,30 @@ scripts/build-app-info-dex/out
 
 # Local secrets (signing keys)
 .local/
+
+# PhoneAgent local development and prepared private runtime
+.venv/
+.phone-agent-venv/
+__pycache__/
+*.pyc
+src-tauri/resources/phone-agent-runtime/
+src-tauri/resources/phone-agent-runtime.preparing/
+artifacts/
+
+
+# Private workspace metadata, credentials and local task data
+.trellis/
+.agents/
+.codex/
+.claude/
+.cursor/
+.windsurf/
+AGENTS.md
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore

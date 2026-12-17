@@ -1,3 +1,6 @@
+import { MaestroTestPage } from "@/components/maestro-test/MaestroTestPage";
+import { PhoneAgentPage } from "@/components/phone-agent/PhoneAgentPage";
+import { MobileRunAgentPage } from "@/components/mobile-run-agent/MobileRunAgentPage";
 import { AppError, toAppError, errorIdentity } from "@/i18n/errors";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { CodeDecoderPage } from "@/components/CodeDecoderPage";
@@ -203,6 +206,15 @@ function App() {
         <WorkspacePane id="perf" activePane={activePane}>
           <PerformancePanel active={activePane === "perf"} />
         </WorkspacePane>
+        <WorkspacePane id="phoneagent" activePane={activePane}>
+          <PhoneAgentPage active={activePane === "phoneagent"} />
+        </WorkspacePane>
+        <WorkspacePane id="mobilerunagent" activePane={activePane}>
+          <MobileRunAgentPage active={activePane === "mobilerunagent"} />
+        </WorkspacePane>
+        <WorkspacePane id="maestrotest" activePane={activePane}>
+          <MaestroTestPage active={activePane === "maestrotest"} />
+        </WorkspacePane>
       </AppShell>
       <ToastBar />
       <UpdateChecker />
@@ -212,3 +224,4 @@ function App() {
 }
 
 export default App;
+

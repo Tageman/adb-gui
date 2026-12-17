@@ -1,3 +1,5 @@
+import { mobileRunAgentEn } from "./mobile-run-agent-en";
+import { phoneAgentEn } from "./phone-agent-en";
 import { backendErrorsEn, backendDialogsEn } from "./backend-en";
 import { toolErrorsEn } from "./tools-en";
 import { toolMessagesEn } from "./tools-en";
@@ -5,6 +7,8 @@ import { streamMessagesEn, streamErrorsEn } from "./streams-en";
 import type { Messages } from "../types";
 
 export const en: Messages = {
+  mobileRunAgent: mobileRunAgentEn,
+  phoneAgent: phoneAgentEn,
   common: {
     close: "Close",
     cancel: "Cancel",
@@ -25,6 +29,9 @@ export const en: Messages = {
       files: "Files",
       codegen: "Generate",
       decoder: "Decode",
+      phoneagent: "PhoneAgent",
+      mobilerunagent: "MobileRunAgent",
+      maestrotest: "Maestro Tests",
       perf: "Performance",
       index: "Workspaces",
       hideLogs: "Hide logs",
@@ -354,3 +361,4 @@ export const en: Messages = {
     "settings.invalidField": ({ key }) => `Invalid settings field: ${key}`,
   },
 };
+
